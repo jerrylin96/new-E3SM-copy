@@ -1,5 +1,6 @@
 
 #include "accelerate_crm.h"
+#include "vars.h"
 
 void accelerate_crm(int nstep, int nstop, bool &ceaseflag) {
   YAKL_SCOPE( t                  , ::t);

@@ -1,4 +1,5 @@
 #include "advect_all_scalars.h"
+#include "vars.h"
 
 void advect_all_scalars() {
 

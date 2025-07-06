@@ -239,10 +239,10 @@
       <modules>
         <command name="load">craype-accel-host</command>
         <command name="load">craype/2.7.20</command>
-        <command name="load">cray-mpich/8.1.25</command>
-        <command name="load">cray-hdf5-parallel/1.12.2.3</command>
-        <command name="load">cray-netcdf-hdf5parallel/4.9.0.3</command>
-        <command name="load">cray-parallel-netcdf/1.12.3.3</command>
+        <command name="load">cray-mpich/8.1.28</command>
+        <command name="load">cray-hdf5-parallel/1.12.2.9</command>
+        <command name="load">cray-netcdf-hdf5parallel/4.9.0.9</command>
+        <command name="load">cray-parallel-netcdf/1.12.3.9</command>
         <command name="load">cmake/3.24.3</command>
         <command name="load">evp-patch</command>
       </modules>
@@ -345,6 +345,7 @@
       <cmd_path lang="csh">module</cmd_path>
 
       <modules>
+        <command name="unload">cpe</command>
         <command name="unload">cray-hdf5-parallel</command>
         <command name="unload">cray-netcdf-hdf5parallel</command>
         <command name="unload">cray-parallel-netcdf</command>
@@ -355,12 +356,15 @@
         <command name="unload">PrgEnv-nvidia</command>
         <command name="unload">PrgEnv-cray</command>
         <command name="unload">PrgEnv-aocc</command>
+        <command name="unload">gcc-native</command>
         <command name="unload">intel</command>
         <command name="unload">intel-oneapi</command>
         <command name="unload">nvidia</command>
         <command name="unload">aocc</command>
         <command name="unload">cudatoolkit</command>
         <command name="unload">climate-utils</command>
+        <command name="unload">cray-libsci</command>
+        <command name="unload">matlab</command>
         <command name="unload">craype-accel-nvidia80</command>
         <command name="unload">craype-accel-host</command>
         <command name="unload">perftools-base</command>
@@ -369,27 +373,27 @@
       </modules>
 
       <modules compiler="gnu.*">
-        <command name="load">PrgEnv-gnu/8.3.3</command>
-        <command name="load">gcc/11.2.0</command>
+        <command name="load">PrgEnv-gnu/8.5.0</command>
+        <command name="load">gcc-native/12.3</command>
       </modules>
 
       <modules compiler="nvidia.*">
         <command name="load">PrgEnv-nvidia</command>
-        <command name="load">nvidia/22.7</command>
-        <command name="load">pytorch/2.0.1</command>
+        <command name="load">nvidia/24.5</command>
+        <command name="load">pytorch/2.6.0</command>
       </modules>
 
       <modules compiler="gnugpu">
-        <command name="load">cudatoolkit/11.7</command>
+        <command name="load">cudatoolkit/12.4</command>
         <command name="load">craype-accel-nvidia80</command>
-        <command name="load">pytorch/2.0.1</command>
+        <command name="load">pytorch/2.6.0</command>
       </modules>
 
       <modules compiler="nvidiagpu">
-        <command name="load">cudatoolkit/11.7</command>
+        <command name="load">cudatoolkit/12.4</command>
         <command name="load">craype-accel-nvidia80</command>
-        <command name="load">gcc-mixed/11.2.0</command>
-        <command name="load">pytorch/2.0.1</command>
+        <command name="load">gcc-native-mixed/12.3</command>
+        <command name="load">pytorch/2.6.0</command>
       </modules>
 
       <modules compiler="gnu">
@@ -401,12 +405,12 @@
       </modules>
 
       <modules>
-        <command name="load">cray-libsci/23.02.1.1</command>
-        <command name="load">craype/2.7.20</command>
-        <command name="load">cray-mpich/8.1.25</command>
-        <command name="load">cray-hdf5-parallel/1.12.2.3</command>
-        <command name="load">cray-netcdf-hdf5parallel/4.9.0.3</command>
-        <command name="load">cray-parallel-netcdf/1.12.3.3</command>
+        <command name="load">cray-libsci/23.12.5</command>
+        <command name="load">craype/2.7.30</command>
+        <command name="load">cray-mpich/8.1.28</command>
+        <command name="load">cray-hdf5-parallel/1.12.2.9</command>
+        <command name="load">cray-netcdf-hdf5parallel/4.9.0.9</command>
+        <command name="load">cray-parallel-netcdf/1.12.3.9</command>
         <command name="load">cmake/3.24.3</command>
       </modules>
     </module_system>
@@ -429,6 +433,12 @@
     </environment_variables>
     <environment_variables compiler="gnugpu">
       <env name="MPICH_GPU_SUPPORT_ENABLED">1</env>
+      <env name="NVCC_WRAPPER_DEFAULT_OPTIONS">-arch=sm_80</env>
+      <env name="FTorch_DIR">/global/cfs/cdirs/m4334/shared/FTorch/install/lib64/cmake/FTorch</env>
+    </environment_variables>
+    <environment_variables compiler="gnugpu" mpilib="mpich">
+      <env name="NVCC_WRAPPER_DEFAULT_OPTIONS">-arch=sm_80</env>
+      <env name="FTorch_DIR">/global/cfs/cdirs/m4334/shared/FTorch/install/lib64/cmake/FTorch</env>
     </environment_variables>
     <environment_variables compiler="nvidiagpu">
       <env name="MPICH_GPU_SUPPORT_ENABLED">1</env>
@@ -528,7 +538,7 @@
       </modules>
 
       <modules compiler="gnugpu">
-        <command name="load">cudatoolkit/11.7</command>
+        <command name="load">cudatoolkit/12.4</command>
         <command name="load">craype-accel-nvidia80</command>
       </modules>
 
@@ -548,10 +558,10 @@
       <modules>
         <command name="load">cray-libsci/23.02.1.1</command>
         <command name="load">craype/2.7.20</command>
-        <command name="load">cray-mpich/8.1.25</command>
-        <command name="load">cray-hdf5-parallel/1.12.2.3</command>
-        <command name="load">cray-netcdf-hdf5parallel/4.9.0.3</command>
-        <command name="load">cray-parallel-netcdf/1.12.3.3</command>
+        <command name="load">cray-mpich/8.1.28</command>
+        <command name="load">cray-hdf5-parallel/1.12.2.9</command>
+        <command name="load">cray-netcdf-hdf5parallel/4.9.0.9</command>
+        <command name="load">cray-parallel-netcdf/1.12.3.9</command>
         <command name="load">cmake/3.24.3</command>
         <command name="load">evp-patch</command>
       </modules>
@@ -575,6 +585,8 @@
     </environment_variables>
     <environment_variables compiler="gnugpu">
       <env name="MPICH_GPU_SUPPORT_ENABLED">1</env>
+      <env name="NVCC_WRAPPER_DEFAULT_OPTIONS">-arch=sm_80</env>
+      <env name="FTorch_DIR">/global/cfs/cdirs/m4334/shared/FTorch/install/lib64/cmake/FTorch</env>
     </environment_variables>
     <environment_variables compiler="nvidiagpu">
       <env name="MPICH_GPU_SUPPORT_ENABLED">1</env>
@@ -686,10 +698,10 @@
         <command name="load">craype-accel-host</command>
         <command name="load">cray-libsci</command>
         <command name="load">craype/2.7.21</command>
-        <command name="load">cray-mpich/8.1.26</command>
-        <command name="load">cray-hdf5-parallel/1.12.2.3</command>
-        <command name="load">cray-netcdf-hdf5parallel/4.9.0.3</command>
-        <command name="load">cray-parallel-netcdf/1.12.3.3</command>
+        <command name="load">cray-mpich/8.1.30</command>
+        <command name="load">cray-hdf5-parallel/1.12.2.9</command>
+        <command name="load">cray-netcdf-hdf5parallel/4.9.0.9</command>
+        <command name="load">cray-parallel-netcdf/1.12.3.13</command>
         <command name="load">cmake/3.24.3</command>
       </modules>
     </module_system>
@@ -2806,6 +2818,8 @@
       <env name="LTC_PRT">gpu-cpu</env>
       <env name="NUM_RS">$SHELL{echo "2*((`./xmlquery --value TOTAL_TASKS` + `./xmlquery --value TASKS_PER_NODE` - 1)/`./xmlquery --value TASKS_PER_NODE`)"|bc}</env>
       <env name="SMPIARGS">--smpiargs="-gpu"</env>
+      <env name="NVCC_WRAPPER_DEFAULT_OPTIONS">-arch=sm_80</env>
+      <env name="FTorch_DIR">/global/cfs/cdirs/m4334/shared/FTorch/install/lib64/cmake/FTorch</env>
     </environment_variables>
   </machine>
 
@@ -4727,6 +4741,8 @@
       <env name="PAMI_IBV_ADAPTER_AFFINITY">1</env>
       <env name="PAMI_IBV_DEVICE_NAME_1">mlx5_3:1,mlx5_0:1</env>
       <env name="PAMI_IBV_DEVICE_NAME">mlx5_0:1,mlx5_3:1</env>
+      <env name="NVCC_WRAPPER_DEFAULT_OPTIONS">-arch=sm_80</env>
+      <env name="FTorch_DIR">/global/cfs/cdirs/m4334/shared/FTorch/install/lib64/cmake/FTorch</env>
     </environment_variables>
     <environment_variables compiler="ibm.*" mpilib="spectrum-mpi">
       <env name="ADIOS2_ROOT">$SHELL{if [ -z "$ADIOS2_ROOT" ]; then echo /gpfs/alpine/cli115/world-shared/3rdparty/adios2/2.9.1/spectrum-mpi-10.4.0.3/xl-16.1.1-10; else echo "$ADIOS2_ROOT"; fi}</env>
@@ -4880,6 +4896,8 @@
       <env name="GPU_PER_RS">1</env>
       <env name="LTC_PRT">gpu-cpu</env>
       <env name="NUM_RS">$SHELL{echo "6*((`./xmlquery --value TOTAL_TASKS` + `./xmlquery --value TASKS_PER_NODE` - 1)/`./xmlquery --value TASKS_PER_NODE`)"|bc}</env>
+      <env name="NVCC_WRAPPER_DEFAULT_OPTIONS">-arch=sm_80</env>
+      <env name="FTorch_DIR">/global/cfs/cdirs/m4334/shared/FTorch/install/lib64/cmake/FTorch</env>
     </environment_variables>
   </machine>
 
@@ -5664,5 +5682,10 @@
     <default_run_exe>${EXEROOT}/e3sm.exe </default_run_exe>
     <default_run_misc_suffix> &gt;&gt; e3sm.log.$LID 2&gt;&amp;1 </default_run_misc_suffix>
   </default_run_suffix>
+
+
+
+
+
 
 </config_machines>

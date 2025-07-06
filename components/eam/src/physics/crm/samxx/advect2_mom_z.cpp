@@ -1,4 +1,5 @@
 #include "advect2_mom_z.h"
+#include "vars.h"
 
 void advect2_mom_z() {
 

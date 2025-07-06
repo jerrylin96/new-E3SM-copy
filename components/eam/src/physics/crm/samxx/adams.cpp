@@ -1,5 +1,6 @@
 
 #include "adams.h"
+#include "vars.h"
 
 void adams() {
   YAKL_SCOPE( dtn     , ::dtn   );
